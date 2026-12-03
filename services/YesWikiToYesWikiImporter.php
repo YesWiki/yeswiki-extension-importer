@@ -628,9 +628,11 @@ class YesWikiToYesWikiImporter extends Importer
 
         if ($mirror) {
             $result = $this->writeList($localTag, $remoteTitle, $remoteNodes);
-            echo $result === 'unchanged'
-                ? 'Liste "' . $localTag . '" déjà à jour (miroir, ' . count($remoteNodes) . ' valeur(s)), non réécrite.' . "\n"
-                : 'Liste "' . $localTag . '" synchronisée (miroir) avec ' . count($remoteNodes) . ' valeur(s).' . "\n";
+            echo match ($result) {
+                'unchanged' => 'Liste "' . $localTag . '" déjà à jour (miroir, ' . count($remoteNodes) . ' valeur(s)), non réécrite.' . "\n",
+                'refused' => 'Liste "' . $localTag . '" non réécrite : la source n\'a renvoyé aucune valeur.' . "\n",
+                default => 'Liste "' . $localTag . '" synchronisée (miroir) avec ' . count($remoteNodes) . ' valeur(s).' . "\n",
+            };
             return;
         }
 

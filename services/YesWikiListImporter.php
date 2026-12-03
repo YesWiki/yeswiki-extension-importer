@@ -116,6 +116,7 @@ class YesWikiListImporter extends Importer
             'created' => 'a été créée avec',
             'updated' => 'a été mise à jour avec',
             'unchanged' => 'est déjà à jour, non réécrite :',
+            'refused' => 'n\'est pas réécrite, la source n\'a renvoyé aucune valeur :',
         ];
         $result = $this->writeList($listId, $title, $data);
         echo 'La liste "' . $listId . '" ' . $messages[$result] . ' ' . count($data) . ' valeur(s).' . "\n";

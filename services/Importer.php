@@ -168,10 +168,13 @@ abstract class Importer
     }
 
     /**
-     * Creates or updates a list and returns 'created', 'updated' or 'unchanged' (stored body already identical).
+     * Creates or updates a list and returns 'created', 'updated', 'unchanged' (stored body already identical) or 'refused' (no values for a list that has some).
      */
     protected function writeList(string $id, string $title, array $nodes): string
     {
+        if (empty($nodes) && !empty($this->listManager->getOne($id)['nodes'] ?? [])) {
+            return 'refused';
+        }
         if (!$this->listManager->isList($id)) {
             $this->listManager->create($title, $nodes, $id);
             return 'created';
