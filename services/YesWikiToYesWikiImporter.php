@@ -427,7 +427,7 @@ class YesWikiToYesWikiImporter extends Importer
                 if (empty($changed)) {
                     $unchangedCount++;
                 } else {
-                    $this->entryManager->update($localId, $merge['values'], false, true);
+                    $this->entryManager->update($localId, $merge['values'], false, false);
                     $this->markSynced($localId, date('Y-m-d H:i:s'));
                     $stored = $this->entryManager->getOne($localId, false, null, false) ?? $merge['values'];
                     echo 'Entrée "' . $title . '" mise à jour : ' . implode(', ', $changed) . '.' . "\n";

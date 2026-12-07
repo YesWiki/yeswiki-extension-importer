@@ -143,6 +143,9 @@ value received from the remote wiki and of the value stored here at the last imp
   log records the conflict with both values, once: as long as the remote wiki does not
   change that field again, it is not reported again.
 
+Only the fields of the mapping are merged: the other fields of the local entry, left out
+of `fieldsMapping`, are never touched.
+
 Only fingerprints are stored, not content, so the log is the only place the value a
 conflict set aside can still be seen.
 

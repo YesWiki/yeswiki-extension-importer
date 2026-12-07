@@ -165,6 +165,9 @@ chaque champ est comparé à ces empreintes :
   avec les deux valeurs, une seule fois : tant que le wiki distant ne modifie
   pas à nouveau ce champ, il n'est plus signalé.
 
+Seuls les champs de la correspondance sont fusionnés : les autres champs de
+la fiche locale, absents de `fieldsMapping`, ne sont jamais touchés.
+
 Seules les empreintes sont stockées, pas le contenu : le journal est donc le
 seul endroit où la valeur écartée d'un conflit reste visible.
 
